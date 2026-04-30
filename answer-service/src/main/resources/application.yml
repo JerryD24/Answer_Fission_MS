@@ -1,0 +1,29 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: answer-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/answer_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+app:
+  jwt:
+    secret: "AnswerFissionJwtSecretKeyForSigningHS256_32B!!"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
